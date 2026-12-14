@@ -1,0 +1,1 @@
+# 讓 pytest 把 repo root 加入 sys.path（tests/ 內 import app/models 需要）。
