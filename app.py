@@ -1,6 +1,4 @@
-from flask import Flask, render_template, request, session, redirect, url_for, abort, Response
-import csv
-import io
+from flask import Flask, render_template, request, session, redirect, url_for
 
 import models
 
@@ -34,24 +32,7 @@ def index():
     )
 
 
-# REQ-01（Issue#1）：CSV 導出＋權限校驗。
-@app.route("/export")
-def export():
-    if not models.is_officer(session):
-        abort(403)
-    category = request.args.get("category") or None
-    sort = request.args.get("sort", "desc")
-    rows, _ = models.query_appointments(category=category, sort=sort, page=1, per_page=100000)
-    buf = io.StringIO()
-    w = csv.writer(buf)
-    w.writerow(["id", "category", "title", "date", "status"])
-    w.writerows(rows)
-    data = "﻿" + buf.getvalue()
-    return Response(
-        data,
-        mimetype="text/csv",
-        headers={"Content-Disposition": "attachment; filename=export.csv"},
-    )
+# REQ-01（Issue#1）・待於 Qoder IDE 以 Comet 五階段實現：/export CSV 導出＋權限校驗。
 
 
 if __name__ == "__main__":

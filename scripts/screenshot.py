@@ -12,12 +12,14 @@ OUT = Path(__file__).resolve().parent.parent / "evidence"
 VIEWPORTS = [(1280, 800), (1024, 768)]
 
 
-def capture(tag: str, url: str):
+def capture(tag: str, url: str, role: str = "guest"):
     OUT.mkdir(exist_ok=True)
+    origin = url.split("/?")[0].rstrip("/")
     with sync_playwright() as p:
         browser = p.chromium.launch()
         for w, h in VIEWPORTS:
             page = browser.new_page(viewport={"width": w, "height": h})
+            page.goto(origin + "/login/" + role)
             page.goto(url)
             page.wait_for_selector("#list")
             raw = OUT / f"{tag}_{w}.png"
@@ -40,4 +42,5 @@ def capture(tag: str, url: str):
 if __name__ == "__main__":
     tag = sys.argv[1] if len(sys.argv) > 1 else "before"
     url = sys.argv[2] if len(sys.argv) > 2 else "http://127.0.0.1:5000/?sort=asc"
-    capture(tag, url)
+    role = sys.argv[3] if len(sys.argv) > 3 else "guest"
+    capture(tag, url, role)

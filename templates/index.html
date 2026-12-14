@@ -29,9 +29,6 @@
     </select>
   </label>
   <button type="submit">查詢</button>
-  {% if role == 'officer' %}
-  <a class="export" href="{{ url_for('export', category=category, sort=sort) }}">導出 CSV</a>
-  {% endif %}
 </form>
 <table id="list">
   <thead><tr><th>ID</th><th>分類</th><th>標題</th><th>日期</th><th>狀態</th></tr></thead>
