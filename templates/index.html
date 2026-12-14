@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公共服務查詢／預約</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header>
+  <h1>公共服務查詢／預約</h1>
+  <span class="role">角色：{{ role }}</span>
+  <a href="{{ url_for('login', role='officer') }}">officer 登入</a>
+  <a href="{{ url_for('login', role='guest') }}">guest</a>
+</header>
+<form method="get" action="{{ url_for('index') }}" class="filters">
+  <label>分類
+    <select name="category">
+      <option value="">全部</option>
+      {% for c in categories %}
+      <option value="{{ c }}" {% if c == category %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>日期排序
+    <select name="sort">
+      <option value="desc" {% if sort == 'desc' %}selected{% endif %}>降序</option>
+      <option value="asc" {% if sort == 'asc' %}selected{% endif %}>升序</option>
+    </select>
+  </label>
+  <button type="submit">查詢</button>
+  {% if role == 'officer' %}
+  <a class="export" href="{{ url_for('export', category=category, sort=sort) }}">導出 CSV</a>
+  {% endif %}
+</form>
+<table id="list">
+  <thead><tr><th>ID</th><th>分類</th><th>標題</th><th>日期</th><th>狀態</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr><td>{{ r[0] }}</td><td>{{ r[1] }}</td><td>{{ r[2] }}</td><td>{{ r[3] }}</td><td>{{ r[4] }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<nav class="pager">
+  {% if page > 1 %}<a href="{{ url_for('index', category=category, sort=sort, page=page-1) }}">上一頁</a>{% endif %}
+  <span>第 {{ page }} / {{ pages }} 頁</span>
+  {% if page < pages %}<a href="{{ url_for('index', category=category, sort=sort, page=page+1) }}">下一頁</a>{% endif %}
+</nav>
+</body>
+</html>

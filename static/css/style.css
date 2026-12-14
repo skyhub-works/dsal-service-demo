@@ -1,0 +1,8 @@
+body { font-family: "Microsoft JhengHei", sans-serif; margin: 24px; color: #18253a; }
+header { display: flex; align-items: baseline; gap: 16px; }
+header .role { color: #5e6e83; }
+.filters { margin: 16px 0; display: flex; gap: 16px; align-items: center; }
+table { border-collapse: collapse; width: 100%; max-width: 960px; }
+th, td { border: 1px solid #dce4ee; padding: 8px 10px; text-align: left; }
+th { background: #eff3f8; }
+.pager { margin-top: 12px; display: flex; gap: 12px; align-items: center; }
