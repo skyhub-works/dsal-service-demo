@@ -6,6 +6,7 @@ import models
 
 app = Flask(__name__)
 app.secret_key = "demo-only-not-a-real-secret"
+models.init_db()  # import 時初始化（gunicorn/Render 用）；idempotent
 
 
 @app.route("/login/<role>")
