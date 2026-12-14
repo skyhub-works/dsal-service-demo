@@ -5,6 +5,6 @@
 - [x] T3 前端按鈕僅 officer 可見 → 綠
 - [x] T4 回歸：既有 4 測試仍綠
 - [ ] T5 Web 截圖前後對比（紅框）→ evidence/（playwright）
-- [ ] T6 CI/staging 驗證（待遠端）
+- [x] T6 CI/staging 驗證：staging=https://dsal-service-demo-staging.onrender.com（/ =200、guest /export =403）；CI deploy job 經 STAGING_DEPLOY_HOOK 觸發
 - [ ] T7 回填 Issue#1＋人工審批（待遠端）
 - [x] T8 歸檔＋同步最終 spec → docs/specs/csv-export.md
